@@ -1,0 +1,1001 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tanvi Vaadakattu - Aspiring Computer Engineer, AI enthusiast and student researcher.">
+  <title>Tanvi Vaadakattu | Engineering Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090b14;
+      --surface: #111525;
+      --surface2: #171c30;
+      --text: #f2f3fa;
+      --muted: #a1a8bd;
+      --accent: #a78bfa;
+      --blue: #72a9ff;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9,11,20,.88);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: #7451db;
+      filter: blur(180px);
+      opacity: .17;
+      top: 30px;
+      right: -150px;
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 850px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 8vw, 85px);
+      line-height: 1.12;
+      letter-spacing: -5px;
+      margin-bottom: 25px;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, #a78bfa, #72a9ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 23px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(100deg, #9575ef, #628fe9);
+      color: white;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* COMMON SECTIONS */
+
+    section {
+      padding: 95px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 5vw, 43px);
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 38px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about-text p {
+      margin-bottom: 17px;
+    }
+
+    .info-card {
+      padding: 27px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 13px;
+    }
+
+    .info-card h3 {
+      font-size: 17px;
+      margin-bottom: 17px;
+    }
+
+    .info-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .info-item:last-child {
+      border-bottom: 0;
+    }
+
+    .info-item strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .skill-card {
+      padding: 25px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: .25s;
+    }
+
+    .skill-card:hover, .project-card:hover, .experience-card:hover {
+      border-color: rgba(167,139,250,.55);
+      transform: translateY(-4px);
+    }
+
+    .skill-icon {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      font-size: 16px;
+      margin-bottom: 9px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 17px;
+    }
+
+    .tag {
+      background: rgba(167,139,250,.1);
+      color: #c6b5ff;
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 5px;
+      border: 1px solid rgba(167,139,250,.15);
+    }
+
+    /* PROJECTS */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .project-banner {
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 45px;
+      background: linear-gradient(135deg, #1c2040, #30244e);
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-content h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* EXPERIENCE */
+
+    .experience-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .experience-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      transition: .25s;
+    }
+
+    .experience-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .experience-card h3 {
+      font-size: 18px;
+    }
+
+    .experience-card .organization {
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .experience-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* LEADERSHIP */
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .leadership-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .leadership-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .leadership-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      text-align: center;
+      background: linear-gradient(135deg, #17182f, #1d2440);
+      padding: 55px 25px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 550px;
+      margin: 0 auto 25px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 750px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        padding: 25px;
+        flex-direction: column;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .about-grid, .skills-grid, .project-grid, .leadership-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 550px;
+      }
+
+      .hero h1 {
+        letter-spacing: -3px;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#home" class="logo">TV<span>.</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <main>
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Computer Engineering · AI · Software</div>
+
+        <h1>
+          Hi, I'm <span class="gradient">Tanvi.</span><br>
+          I build with curiosity.
+        </h1>
+
+        <p>
+          Aspiring Computer Engineer passionate about software development,
+          artificial intelligence, and creating technology that solves
+          meaningful problems.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">Explore my work ↗</a>
+          <a href="#contact" class="btn btn-secondary">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container reveal">
+      <div class="section-label">01 / ABOUT ME</div>
+      <h2 class="section-title">A little about me.</h2>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm Tanvi Vaadakattu, a high-school senior graduating in 2027
+            with a growing interest in computer engineering, software,
+            and artificial intelligence.
+          </p>
+
+          <p>
+            My interests extend beyond writing code. I enjoy exploring
+            how technology can be applied to real-world challenges,
+            from AI-powered business solutions to computational research.
+          </p>
+
+          <p>
+            Through internships, research, coding projects, and community
+            involvement, I've been building my technical foundation while
+            learning how to collaborate, communicate, and take initiative.
+          </p>
+
+          <p>
+            I'm excited to keep learning, work on challenging engineering
+            projects, and contribute to teams building meaningful technology.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Quick overview</h3>
+
+          <div class="info-item">
+            <strong>Education</strong>
+            Cypress Bay High School
+          </div>
+
+          <div class="info-item">
+            <strong>Graduation</strong>
+            Class of 2027
+          </div>
+
+          <div class="info-item">
+            <strong>Interested in</strong>
+            Computer Engineering, AI & Robotics
+          </div>
+
+          <div class="info-item">
+            <strong>Currently exploring</strong>
+            Software development and engineering projects
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+    <div class="container reveal">
+      <div class="section-label">02 / TECHNICAL SKILLS</div>
+      <h2 class="section-title">Tools I work with.</h2>
+      <p class="section-intro">
+        Technologies and tools I've explored through coursework,
+        internships, research, and independent learning.
+      </p>
+
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <div class="skill-icon">⌨️</div>
+          <h3>Programming</h3>
+          <p>Programming languages and software development foundations.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🌐</div>
+          <h3>Web Development</h3>
+          <p>Building and experimenting with web-based projects.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🧪</div>
+          <h3>Computational Research</h3>
+          <p>Computational modeling and scientific research workflows.</p>
+          <div class="tags">
+            <span class="tag">MATLAB</span>
+            <span class="tag">Simulink</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🤖</div>
+          <h3>Artificial Intelligence</h3>
+          <p>Exploring AI applications in research and business.</p>
+          <div class="tags">
+            <span class="tag">AI applications</span>
+            <span class="tag">Copilot</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">📊</div>
+          <h3>Data & Analysis</h3>
+          <p>Exploring data analysis and computational approaches.</p>
+          <div class="tags">
+            <span class="tag">Excel</span>
+            <span class="tag">Data analysis</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">💡</div>
+          <h3>Professional Skills</h3>
+          <p>Working across technical and collaborative environments.</p>
+          <div class="tags">
+            <span class="tag">Research</span>
+            <span class="tag">Communication</span>
+            <span class="tag">Teamwork</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="container reveal">
+      <div class="section-label">03 / SELECTED WORK</div>
+      <h2 class="section-title">Things I've worked on.</h2>
+      <p class="section-intro">
+        A collection of technical projects, research, and experiments.
+        More projects will be added as I continue building.
+      </p>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <div class="project-banner">💻</div>
+          <div class="project-content">
+            <h3>Build-a-Bear Web Project</h3>
+            <p>
+              An interactive website project developed using
+              HTML, CSS, and JavaScript through Hack Club.
+            </p>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <a class="project-link" href="#contact">Project details coming soon ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-banner">🔬</div>
+          <div class="project-content">
+            <h3>Computational Pharmaceutical Research</h3>
+            <p>
+              Research involving biodistribution and pharmacokinetic
+              modeling of brain-targeted acetyl salicylic acid,
+              using MATLAB and Simulink.
+            </p>
+            <div class="tags">
+              <span class="tag">MATLAB</span>
+              <span class="tag">Simulink</span>
+              <span class="tag">Research</span>
+            </div>
+            <a class="project-link" href="#experience">Explore research ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-banner">🤖</div>
+          <div class="project-content">
+            <h3>AI & Business Applications</h3>
+            <p>
+              Explored AI-assisted stock market data analysis and
+              business automation concepts during an internship
+              at Nova Southeastern University.
+            </p>
+            <div class="tags">
+              <span class="tag">AI</span>
+              <span class="tag">Excel</span>
+              <span class="tag">Data</span>
+            </div>
+            <a class="project-link" href="#experience">Explore experience ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-banner">🚀</div>
+          <div class="project-content">
+            <h3>Independent Engineering Projects</h3>
+            <p>
+              A growing collection of independent software and
+              engineering experiments. New projects and source
+              code will be added here.
+            </p>
+            <div class="tags">
+              <span class="tag">Software</span>
+              <span class="tag">Engineering</span>
+              <span class="tag">Problem solving</span>
+            </div>
+            <a class="project-link" href="#contact">More coming soon ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+
+  <section id="experience">
+    <div class="container reveal">
+      <div class="section-label">04 / EXPERIENCE & RESEARCH</div>
+      <h2 class="section-title">Where I've learned.</h2>
+
+      <div class="experience-list">
+
+        <article class="experience-card">
+          <div class="experience-top">
+            <div>
+              <h3>Summer Research Student</h3>
+              <div class="organization">Larkin University · Summer Research Program</div>
+            </div>
+          </div>
+
+          <p>
+            Participated in a computational pharmaceutical research
+            project titled "Establishing Biodistribution and
+            Pharmacokinetic Parameters of Brain Targeted Acetyl
+            Salicylic Acid."
+          </p>
+          <div class="tags">
+            <span class="tag">MATLAB</span>
+            <span class="tag">Simulink</span>
+            <span class="tag">Pharmacokinetics</span>
+            <span class="tag">Scientific Research</span>
+          </div>
+        </article>
+
+        <article class="experience-card">
+          <div class="experience-top">
+            <div>
+              <h3>AI Internship</h3>
+              <div class="organization">Nova Southeastern University</div>
+            </div>
+          </div>
+
+          <p>
+            Explored practical applications of artificial intelligence
+            through stock market data analysis, presentations, and
+            small-business automation ideas. Worked with tools including
+            Copilot in Excel and Odoo.
+          </p>
+          <p style="margin-top:12px;">
+            Recognition: Best Technical Team Member.
+          </p>
+          <div class="tags">
+            <span class="tag">Artificial Intelligence</span>
+            <span class="tag">Excel</span>
+            <span class="tag">Odoo</span>
+            <span class="tag">Presentations</span>
+          </div>
+        </article>
+
+        <article class="experience-card">
+          <div class="experience-top">
+            <div>
+              <h3>Social Media & Communications Intern</h3>
+              <div class="organization">Drizzl · Smart Irrigation Technology</div>
+            </div>
+          </div>
+
+          <p>
+            Contributed to social media and communications initiatives
+            for a smart irrigation technology project, working on
+            content, campaign ideas, scripts, and promotional materials.
+          </p>
+          <div class="tags">
+            <span class="tag">Content Creation</span>
+            <span class="tag">Communication</span>
+            <span class="tag">Marketing</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+
+  <section id="leadership">
+    <div class="container reveal">
+      <div class="section-label">05 / LEADERSHIP & COMMUNITY</div>
+      <h2 class="section-title">Beyond technology.</h2>
+      <p class="section-intro">
+        Experiences that have helped me grow as a communicator,
+        collaborator, and community member.
+      </p>
+
+      <div class="leadership-grid">
+
+        <div class="leadership-card">
+          <h3>💻 Hack Club</h3>
+          <p>
+            Participated in student-led coding activities and
+            hands-on web development projects.
+          </p>
+        </div>
+
+        <div class="leadership-card">
+          <h3>📈 DECA</h3>
+          <p>
+            Member of DECA, exploring business, entrepreneurship,
+            and professional development.
+          </p>
+        </div>
+
+        <div class="leadership-card">
+          <h3>📚 Community Tutoring</h3>
+          <p>
+            Supported K–8 students through tutoring and
+            educational community service.
+          </p>
+        </div>
+
+        <div class="leadership-card">
+          <h3>💃 Kuchipudi & Dance</h3>
+          <p>
+            Over 10 years of Kuchipudi experience, a two-year
+            certification, stage performances, and children's
+            dance choreography.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container reveal">
+      <div class="contact-box">
+        <div class="section-label">06 / CONTACT</div>
+        <h2 class="section-title">Let's build something.</h2>
+        <p>
+          Interested in engineering projects, research opportunities,
+          software development, or collaborating with other curious minds?
+          I'd love to connect.
+        </p>
+
+        
+<div class="contact-links">
+  <a href="mailto:tanvi23@gmail.com">
+    Email ↗
+  </a>
+
+  <a href="https://www.linkedin.com/in/tanvi-vaadakattu-954607338/"
+     target="_blank"
+     rel="noopener noreferrer">
+    LinkedIn ↗
+  </a>
+</div>
+
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Tanvi Vaadakattu. Built with curiosity and code.
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+      menuBtn.setAttribute("aria-expanded", isOpen);
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close menu after clicking a link
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // Reveal sections on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+    // Dynamic footer year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
